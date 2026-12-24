@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Sleigh Run: Special Delivery</title><meta name="theme-color" content="#0e1a3c" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Sansita+Swashed:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="/session.css"><link rel="stylesheet" href="/games/snowboard.css"><link rel="stylesheet" href="/games/sleigh.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
+  <!-- everything this page needs, asked for at once -->
+  <link rel="modulepreload" href="/games/sleigh.js"><link rel="modulepreload" href="/world/kit.js"><link rel="modulepreload" href="/vendor/three.module.min.js"><link rel="modulepreload" href="/vendor/three.core.min.js"><link rel="modulepreload" href="/vendor/BufferGeometryUtils.js"><link rel="modulepreload" href="/vendor/RoundedBoxGeometry.js"><link rel="modulepreload" href="/world/real.js"><link rel="modulepreload" href="/world/surface.js"><link rel="modulepreload" href="/world/outside.js"><link rel="modulepreload" href="/world/shops.js"><link rel="modulepreload" href="/world/sleigh.js"><link rel="modulepreload" href="/world/town.js"><link rel="modulepreload" href="/world/grumble.js"><link rel="modulepreload" href="/world/figure.js"><link rel="modulepreload" href="/games/carols.js"><link rel="modulepreload" href="/world/cities.js"><link rel="modulepreload" href="/world/landmark.js">
+  <link rel="preload" as="fetch" href="/models/santa.bin" crossorigin><link rel="preload" as="fetch" href="/models/town/trees.bin" crossorigin><link rel="preload" as="image" href="/models/surface/wood-color.webp"><link rel="preload" as="image" href="/models/surface/wood-normal.webp"><link rel="preload" as="image" href="/models/surface/stone-color.webp"><link rel="preload" as="image" href="/models/surface/stone-normal.webp"><link rel="preload" as="image" href="/models/surface/snow-color.webp"><link rel="preload" as="image" href="/models/surface/snow-normal.webp"><link rel="preload" as="image" href="/models/surface/cloth-color.webp"><link rel="preload" as="image" href="/models/surface/cloth-normal.webp"><link rel="preload" as="image" href="/models/surface/leather-color.webp"><link rel="preload" as="image" href="/models/surface/leather-normal.webp"><link rel="preload" as="image" href="/models/surface/skin-color.webp"><link rel="preload" as="image" href="/models/surface/skin-normal.webp">
+</head>
+<body class="loading">
+<div id="load" class="on" data-for="sleigh" role="status"><i class="np-spin"></i><b>Loading Sleigh Run</b></div>
+<canvas id="view" aria-label="Santa’s sleigh flying over the rooftops at night"></canvas>
+<div id="mist" aria-hidden="true"></div>
+<div id="hud" aria-hidden="true"><div><b id="score">0</b><span id="combo"></span></div><div id="lives"></div><p id="sack"></p></div>
+<p id="pop" aria-hidden="true"></p>
+<div id="tools"><button id="pause" aria-label="Pause">Pause</button><button id="sound" aria-pressed="true">Sound on</button></div>
+<button id="drop" aria-label="Drop a present">Drop</button>
+<section id="card">
+  <h1 id="h">Sleigh Run: Special Delivery</h1>
+  <p id="msg">Fly over the rooftops and drop presents down the chimneys. The lit-up houses are still waiting for theirs. Grumbles guard some chimneys, so your timing has to be sharper there.</p>
+  <dl id="stats" hidden><div><dt>Score</dt><dd id="r-score"></dd></div><div><dt>Delivered</dt><dd id="r-gifts"></dd></div><div><dt>Your best</dt><dd id="r-best"></dd></div></dl>
+  <div id="stops" role="group" aria-label="Choose a city"></div>
+  <p id="how"></p>
+  <div class="row"><button class="tag" id="play" disabled>Loading</button><a class="tag alt" href="/?from=sleigh">Main menu</a></div>
+</section>
+<p id="live" class="sr" role="status"></p>
+<script src="/session.js"></script><script type="module" src="/games/sleigh.js"></script>
+</body>
+</html>

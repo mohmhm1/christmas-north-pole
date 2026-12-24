@@ -1,0 +1,18 @@
+// Makes the 3D originals the bake scripts read, with kie.ai. COSTS MONEY: each step prints the credits it used.
+//   KIE_API_KEY=… node scripts/generate.mjs picture NAME     a reference picture → art/pictures/NAME.png. Look at it before going on.
+//   KIE_API_KEY=… node scripts/generate.mjs model NAME       that picture → the .glb the bake script expects
+// NAME is one of prompts/scenery.json (opera, sydney, elves …), or for Santa (prompts/santa.json), in this order:
+//   picture body-front, body-left, body-back, head-front, head-left; then model body, model head.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
+process.chdir(path.join(import.meta.dirname, '..'));
+const KEY = process.env.KIE_API_KEY, API = 'https://api.kie.ai/api/v1/', H = { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, [what, name] = process.argv.slice(2), read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+if (!KEY || !/^(picture|model)$/.test(what || '') || !name) { console.error('Usage: KIE_API_KEY=… node scripts/generate.mjs picture|model NAME'); process.exit(1); }
+const scenery = read('prompts/scenery.json'), santa = read('prompts/santa.json'), dir = 'art/pictures', url = n => { try { return fs.readFileSync(`${dir}/${n}.url`, 'utf8'); } catch (e) { console.error(`Make the picture "${n}" first. Links to finished pictures expire, so make the model soon after.`); process.exit(1); } };
+// a .glb, or a zip holding one
+const glb = b => { if (b.toString('latin1', 0, 4) === 'glTF') return b; let e = b.length - 22; while (e >= 0 && b.readUInt32LE(e) !== 0x06054b50) e--; let p = b.readUInt32LE(e + 16); for (let i = b.readUInt16LE(e + 10); i--;) { const m = b.readUInt16LE(p + 10), size = b.readUInt32LE(p + 20), nl = b.readUInt16LE(p + 28), at = b.readUInt32LE(p + 42), n = b.toString('utf8', p + 46, p + 46 + nl); if (n.endsWith('.glb')) { const s = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28), d = b.subarray(s, s + size); return m ? zlib.inflateRawSync(d) : d; } p += 46 + nl + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32); } throw new Error('no .glb in the answer'); };
+let job, to, save = b => b;
+if (what === 'picture') { to = `${dir}/${name}.png`; if (scenery[name]) job = scenery[name].picture; else { const [part, view] = name.split('-'), src = santa[part]?.pictures[view]; if (!src) throw new Error('unknown name ' + name); const from = santa[part].from[view]; job = from ? { ...src, input: { ...src.input, input_urls: [url(from.replace(' ', '-'))] } } : src; } }
+else { save = glb; const s = scenery[name] || santa[name]; if (!s?.model3d) throw new Error('unknown name ' + name); to = s.to; const views = scenery[name] ? { front_image_url: url(name) } : Object.fromEntries(Object.keys(s.pictures).map(v => [`${v}_image_url`, url(`${name}-${v}`)])); job = { model: s.model3d.model, input: { ...views, ...s.model3d.input } }; }
+const r = await (await fetch(API + 'jobs/createTask', { method: 'POST', headers: H, body: JSON.stringify(job) })).json(); if (r.code !== 200) { console.error('FAILED', JSON.stringify(r)); process.exit(1); }
+for (;;) { await new Promise(r => setTimeout(r, 5000)); const { data: d } = await (await fetch(API + 'jobs/recordInfo?taskId=' + r.data.taskId, { headers: H })).json(); if (d.state === 'fail') { console.error('FAILED', d.failCode, d.failMsg); process.exit(1); }
+  if (d.state === 'success') { const u = JSON.parse(d.resultJson).resultUrls[0]; fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, save(Buffer.from(await (await fetch(u)).arrayBuffer()))); if (what === 'picture') fs.writeFileSync(`${dir}/${name}.url`, u); console.log(to, 'credits', d.creditsConsumed); break; } }

@@ -1,0 +1,83 @@
+{
+ "note": "Santa is two models: a body and a head, joined by scripts/bake-santa.py. The side and back pictures are made from the front picture (image-to-image), so the four views match.",
+ "body": {
+  "to": "art/santa-body.glb",
+  "pictures": {
+   "front": {
+    "model": "gpt-image-2-text-to-image",
+    "input": {
+     "aspect_ratio": "2:3",
+     "resolution": "2K",
+     "prompt": "Photorealistic full-body studio reference photograph of a real, warm, grandfatherly Santa Claus, for a 3D character scan. Standing upright, perfectly front-on, symmetrical, camera at chest height, long lens, no perspective distortion. A-pose: both arms straight and held about 40 degrees away from the body with a clear gap of empty background between arms and torso, hands open and relaxed, fingers slightly apart, feet shoulder width apart with a clear gap between the legs. Kind face with rosy cheeks, crow's feet, skin pores, twinkling pale blue eyes fully open looking at camera, gentle closed-mouth smile, bushy white eyebrows, full wavy white beard reaching the upper chest, thick curled white moustache, small round gold wire spectacles. Rich deep-red velvet coat to mid thigh with thick white fur trim down the front, at the hem, cuffs and collar, wide black leather belt with an ornate brass buckle, red velvet trousers, tall worn black leather boots, white gloves, red velvet hat with white fur brim, its tip folded to one side with a white pom-pom. Entire figure visible from hat to boots with margin. Flat, even, shadowless soft lighting. Plain light grey seamless background. Nothing in the hands, no text."
+    }
+   },
+   "left": {
+    "model": "gpt-image-2-image-to-image",
+    "input": {
+     "aspect_ratio": "2:3",
+     "resolution": "2K",
+     "prompt": "Same man, same outfit, same exact pose (A-pose, arms held away from the body), same scale, same framing, same flat even lighting and same plain light grey background as the reference photo, for a 3D character turnaround sheet. Photorealistic. Show him in exact side profile, camera rotated 90 degrees so that he faces the LEFT edge of the picture. Nose, spectacles, beard and round belly in clean profile, the near arm seen from the side, hanging in the same A-pose, both boots pointing left."
+    }
+   },
+   "back": {
+    "model": "gpt-image-2-image-to-image",
+    "input": {
+     "aspect_ratio": "2:3",
+     "resolution": "2K",
+     "prompt": "Same man, same outfit, same exact pose (A-pose, arms held away from the body), same scale, same framing, same flat even lighting and same plain light grey background as the reference photo, for a 3D character turnaround sheet. Photorealistic. Show him from directly behind, camera rotated exactly 180 degrees: back of the red velvet coat, plain black belt across the back, white fur hem and collar, back of the hat with the tip and pom-pom falling to the other side of the picture, backs of the boots."
+    }
+   }
+  },
+  "from": {
+   "left": "body front",
+   "back": "body front"
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "geometry_detail": "smooth",
+    "face_count": 150000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "head": {
+  "to": "art/santa-head.glb",
+  "pictures": {
+   "front": {
+    "model": "gpt-image-2-image-to-image",
+    "input": {
+     "aspect_ratio": "1:1",
+     "resolution": "2K",
+     "prompt": "Extreme high-detail photorealistic head-and-collar portrait of this same Santa Claus for a 3D head scan. Perfectly front-on, symmetrical, head upright, long lens, no perspective distortion. REMOVE the spectacles completely. Joyful, kind, warm expression: a genuine smile that lifts his rosy round cheeks and crinkles crow's feet, eyes clearly open with bright visible pale blue irises looking straight at the camera, bushy white eyebrows raised in a gentle friendly arch. Lips softly closed and smiling under a thick curled white moustache. Full, wavy, strand-by-strand white beard, separated curls, complete beard tip visible. White fur hat brim sitting above the eyebrows, red velvet hat folded to the right of the picture with white pom-pom, all fully in frame with margin. White fur collar at the bottom. Visible skin pores. Flat, even, shadowless soft lighting. Plain light grey background."
+    }
+   },
+   "left": {
+    "model": "gpt-image-2-image-to-image",
+    "input": {
+     "aspect_ratio": "1:1",
+     "resolution": "2K",
+     "prompt": "Same man, same hat, same beard, same smile, same scale and framing, same flat even lighting and plain light grey background, for a 3D head turnaround sheet. Photorealistic. Show him in exact side profile, camera rotated 90 degrees so that he faces the LEFT edge of the picture. No spectacles. The hat's folded tip and pom-pom hang on the near side, over his ear."
+    }
+   }
+  },
+  "from": {
+   "front": "body front",
+   "left": "head front"
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "geometry_detail": "micro",
+    "face_count": 160000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ }
+}

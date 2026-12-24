@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Sansita+Swashed:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="/games/games.css">
+  <link rel="stylesheet" href="/session.css">
+  <title>Christmas Jeopardy</title><meta name="theme-color" content="#0a1732" />
+</head>
+<body class="jeo">
+<main>
+  <div class="bar"><a class="tag alt" href="/?from=jeopardy">Santa’s house</a></div>
+  <section id="setup" class="setup">
+    <h1>Christmas Jeopardy</h1>
+    <p class="lede">Put this on the big screen. Teams answer out loud, and the host reveals the answer and hands out the points.</p>
+    <span class="lab">How many teams?</span>
+    <div class="row" id="nteams"><button class="choice" data-n="2">2</button><button class="choice on" data-n="3">3</button><button class="choice" data-n="4">4</button><button class="choice" data-n="5">5</button><button class="choice" data-n="6">6</button></div>
+    <span class="lab">Team names</span><div class="names" id="names"></div>
+    <label class="check"><input type="checkbox" id="dd" checked> Hide two Daily Doubles on the board</label>
+    <p class="setline"><span id="setline"></span><button class="link" id="nextset">Use a different set</button></p>
+    <button class="tag" id="begin">Start the game</button>
+  </section>
+  <section id="game" hidden>
+    <div id="board"></div><p class="final" id="final" hidden></p><div class="scores" id="scores"></div>
+    <div class="host"><button class="link" id="undo">Undo last score</button><button class="link" id="full">Fullscreen</button><button class="link" id="newgame">New game</button></div>
+    <p class="keys">With a clue open: R shows the answer, 1 to 6 award a team, Shift and a number deducts, Esc closes. Click a score to correct it.</p>
+  </section>
+  <div class="overlay" id="clue" role="dialog" aria-label="Clue" hidden><div class="clue">
+    <p class="where" id="clue-cat"></p>
+    <div id="dd-box" hidden><div class="dd">Daily Double</div><p>Which team found it, and how much do they wager?</p><div class="row" id="dd-teams"></div><label for="wager">Wager</label><input type="number" id="wager" min="0" step="100"><button class="tag" id="dd-go">Show the clue</button></div>
+    <div id="clue-body"><div class="q" id="clue-q"></div><div class="a" id="clue-a" aria-live="polite"></div><div class="row"><button class="tag" id="reveal">Show the answer</button><button class="tag alt" id="close">Back to the board</button></div><div class="teams" id="clue-teams"></div></div>
+  </div></div>
+</main>
+<script src="/session.js"></script><script src="/games/games.js"></script><script src="/games/jeopardy-questions.js"></script><script src="/games/jeopardy.js"></script>
+</body>
+</html>

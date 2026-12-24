@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Santa’s House at the North Pole</title>
+  <meta name="description" content="Walk through the North Pole, say hello to Santa, and play Christmas Pictionary and Jeopardy at his house." />
+  <meta name="theme-color" content="#0a1638" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Sansita+Swashed:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/session.css"><script src="/session.js"></script>
+  <script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
+  <script>if (/[?&]from=/.test(location.search)) document.documentElement.classList.add('back');</script>
+  <style>.back #title { display: none; }</style>
+  <!-- everything this page needs, asked for at once -->
+  <link rel="modulepreload" href="/world/main.js"><link rel="modulepreload" href="/world/kit.js"><link rel="modulepreload" href="/vendor/three.module.min.js"><link rel="modulepreload" href="/vendor/three.core.min.js"><link rel="modulepreload" href="/vendor/BufferGeometryUtils.js"><link rel="modulepreload" href="/vendor/RoundedBoxGeometry.js"><link rel="modulepreload" href="/world/outside.js"><link rel="modulepreload" href="/world/shops.js"><link rel="modulepreload" href="/world/sleigh.js"><link rel="modulepreload" href="/world/real.js"><link rel="modulepreload" href="/world/surface.js"><link rel="modulepreload" href="/world/town.js"><link rel="modulepreload" href="/world/house.js"><link rel="modulepreload" href="/world/workshop.js"><link rel="modulepreload" href="/world/elf.js"><link rel="modulepreload" href="/world/toys.js"><link rel="modulepreload" href="/world/santa.js"><link rel="modulepreload" href="/world/figure.js"><link rel="modulepreload" href="/world/audio.js"><link rel="modulepreload" href="/world/lines.js"><link rel="modulepreload" href="/world/ahead.js">
+  <link rel="preload" as="fetch" href="/models/town/elves.bin" crossorigin><link rel="preload" as="fetch" href="/models/town/trees.bin" crossorigin><link rel="preload" as="image" href="/models/surface/wood-color.webp"><link rel="preload" as="image" href="/models/surface/wood-normal.webp"><link rel="preload" as="image" href="/models/surface/stone-color.webp"><link rel="preload" as="image" href="/models/surface/stone-normal.webp"><link rel="preload" as="image" href="/models/surface/snow-color.webp"><link rel="preload" as="image" href="/models/surface/snow-normal.webp"><link rel="preload" as="image" href="/models/surface/cloth-color.webp"><link rel="preload" as="image" href="/models/surface/cloth-normal.webp"><link rel="preload" as="image" href="/models/surface/leather-color.webp"><link rel="preload" as="image" href="/models/surface/leather-normal.webp"><link rel="preload" as="image" href="/models/surface/skin-color.webp"><link rel="preload" as="image" href="/models/surface/skin-normal.webp">
+</head>
+<body class="loading">
+<div id="load" role="status"><i class="np-spin"></i><b>Loading the North Pole</b></div><script>if (document.documentElement.classList.contains('back')) document.getElementById('load').classList.add('on');</script>
+<canvas id="view" aria-label="A 3D walk through the North Pole and Santa’s house"></canvas>
+
+<section id="title">
+  <h1>Santa’s House <span>at the North Pole</span></h1>
+  <p class="loading-line"><i class="np-spin"></i>Loading the North Pole</p>
+  <button class="tag" id="go">Walk to the house</button>
+  <p id="who" hidden></p>
+</section>
+<button class="plain" id="skip">Skip the walk</button>
+
+<p id="hint" role="status"></p>
+<nav id="nav" aria-label="Places to go">
+  <button class="tag red" id="n-door">Step inside</button>
+  <button class="tag" id="n-in">Santa’s house</button>
+  <button class="tag" id="n-shops">Toy workshops</button>
+  <button class="tag" id="n-snow">Snowboard run</button>
+  <button class="tag" id="n-sleigh">Fly the sleigh</button>
+  <button class="tag" id="n-pict">Pictionary</button>
+  <button class="tag red" id="n-santa">Talk to Santa</button>
+  <button class="tag" id="n-jeo">Jeopardy</button>
+  <button class="tag" id="n-out">Go outside</button>
+  <button class="tag red" id="s-elves">Talk to the elves</button>
+  <button class="tag" id="s-toy">Try the toy</button>
+  <button class="tag" id="s-out">Back outside</button>
+</nav>
+<button id="sound" class="round" aria-label="Sound" aria-pressed="false" title="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M15.5 9.5l5 5m0-5l-5 5"/></svg></button>
+
+<section id="talk" aria-label="Santa" hidden>
+  <h2>Santa</h2>
+  <p id="line" aria-hidden="true"></p>
+  <div class="row"><button class="tag" id="t-pict">Play Pictionary</button><button class="tag" id="t-jeo">Play Jeopardy</button><button class="tag" id="t-snow">Go snowboarding</button><button class="tag" id="t-sleigh">Fly the sleigh</button></div>
+  <div class="row small"><span id="asks"></span><button class="ask" id="bye">Thanks, I’ll look around</button></div>
+</section>
+<section id="chat" class="panel" aria-label="Elf" hidden><h2></h2><p></p><div class="row"><button class="tag red" id="c-more">Tell me more</button><button class="ask" id="c-bye">Thanks, I’ll let you work</button></div></section>
+<p id="say" class="sr" aria-live="polite"></p>
+
+<section id="flat">
+  <h1>Santa’s House <span>at the North Pole</span></h1>
+  <p>This browser can’t show the 3D walk, but the games are ready.</p>
+  <div class="row"><a class="tag" href="/games/pictionary">Play Pictionary</a><a class="tag" href="/games/jeopardy">Play Jeopardy</a></div>
+</section>
+<script type="module" src="/world/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+{
+ "opera": {
+  "to": "art/city/opera.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "The Sydney Opera House, accurate to the real building: the groups of interlocking white ceramic-tiled shell roofs, glass walls glowing warm amber beneath the shells, on its broad stepped pink-granite podium. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 40000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "bridge": {
+  "to": "art/city/bridge.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "The Sydney Harbour Bridge, complete from end to end and accurate to the real bridge: grey steel through-arch with chunky, clearly readable truss members, hangers, the flat road deck, and the two pairs of tall sandstone-coloured granite pylons at each end. Seen almost side-on. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 60000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "sydneycbd": {
+  "to": "art/city/sydneycbd.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "prompt": "A compact, dense cluster of about fourteen downtown Sydney skyscrapers of varied heights standing together on one flat rectangular city-block base: glass, sandstone and concrete towers, with the slender golden-turreted Sydney Tower rising above the middle. Early evening: around half of the windows glow warm yellow from inside, while the walls keep even neutral light. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 60000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "pyramid": {
+  "to": "art/city/pyramid.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "prompt": "The Great Pyramid of Giza, accurate to the real monument: weathered golden limestone blocks in many visible courses, worn edges, slightly broken summit, a little rubble at its foot. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 24000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "sphinx": {
+  "to": "art/city/sphinx.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "3:2",
+    "resolution": "2K",
+    "prompt": "The Great Sphinx of Giza, accurate to the real monument: weathered banded limestone lion body, long front paws, royal nemes headdress, eroded face with missing nose. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 24000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "mosque": {
+  "to": "art/city/mosque.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "prompt": "The Mosque of Muhammad Ali on the Cairo Citadel, accurate to the real building: large silver-grey central dome, surrounding half domes and small domes, two very tall slender pencil minarets, pale alabaster and limestone walls with arched windows glowing warm, standing on a stretch of sandstone fortress wall. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 50000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "empire": {
+  "to": "art/city/empire.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "2:3",
+    "resolution": "2K",
+    "prompt": "The Empire State Building, accurate to the real building: art deco limestone tower with setbacks, vertical window bands, and the stepped crown and mast lit in soft red and green for Christmas. Early evening: around half of the windows glow warm yellow from inside, while the walls keep even neutral light. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 40000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "chrysler": {
+  "to": "art/city/chrysler.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "2:3",
+    "resolution": "2K",
+    "prompt": "The Chrysler Building, accurate to the real building: pale brick art deco tower, terraced stainless steel sunburst crown with triangular lit windows, eagle corner ornaments and a needle spire. Early evening: around half of the windows glow warm yellow from inside, while the walls keep even neutral light. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 40000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "liberty": {
+  "to": "art/city/liberty.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "2:3",
+    "resolution": "2K",
+    "prompt": "The Statue of Liberty with its full granite pedestal and star-shaped fort base, accurate to the real monument: verdigris copper robes with deep folds, crown with seven rays, tablet, raised torch with a golden flame. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 36000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "manhattan": {
+  "to": "art/city/manhattan.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "prompt": "A compact, dense cluster of about sixteen Manhattan skyscrapers of varied heights standing together on one flat rectangular city-block base: art deco brick towers with setbacks and water tanks, stone office buildings and a few modern glass towers, with light snow on roofs and ledges. Early evening: around half of the windows glow warm yellow from inside, while the walls keep even neutral light. Photorealistic architectural reference photograph for a 3D scan. The complete structure is isolated on a plain light grey seamless background, whole subject in frame with a margin on every side, seen from a slightly raised three-quarter front angle through a long lens with almost no perspective distortion. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world detail. No people, no text, no vehicles, no sky, no watermark, no surrounding landscape."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "low",
+    "face_count": 60000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb"
+   }
+  }
+ },
+ "sydney": {
+  "to": "art/town/sydney.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "Three different two-storey Sydney family houses. Left: a Federation house in warm red brick with a hipped terracotta tile roof, white timber fretwork and a verandah. Middle: a Victorian Paddington terrace house, pale cream stucco with an ornate white cast-iron lace balcony, a decorative parapet and a low slate roof. Right: a weatherboard house painted soft blue-grey with a corrugated steel gabled roof, white trim and a deep front porch. Photorealistic architectural reference photograph for a 3D scan. The three houses are separate, freestanding, evenly spaced in one straight row with wide empty gaps between them (each gap at least a third of a house wide), all facing the camera squarely, all the same width, each about as deep as it is wide. Camera is straight in front and raised about 30 degrees, looking slightly down so the fronts and the roofs are both clearly visible, long lens, almost no perspective. NO chimneys anywhere: the roofs have no chimney, antenna or pipe. IMPORTANT: every window pane is a flat, uniform, solid bright magenta (#FF00FF) panel for chroma keying, with real window frames and glazing bars around it; nothing else in the picture is pink, purple or magenta. Plain light grey seamless background, no ground, no lawn, no fence, no trees, no people, no cars, no text. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world material detail, slight natural weathering."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "face_count": 150000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb",
+    "geometry_detail": "micro"
+   }
+  }
+ },
+ "cairo": {
+  "to": "art/town/cairo.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "Three different old Cairo houses, each two storeys with a flat walled roof terrace. Left: honey sandstone house with striped ablaq stonework, arched windows and a carved wooden mashrabiya bay window. Middle: whitewashed plaster house with a low turquoise tiled dome at the back left of its roof, arched doorway and a red and cream striped awning. Right: weathered mud-brick and stone house with dark timber shutters, a rooftop pergola with rugs over the parapet, and wooden balcony. Photorealistic architectural reference photograph for a 3D scan. The three houses are separate, freestanding, evenly spaced in one straight row with wide empty gaps between them (each gap at least a third of a house wide), all facing the camera squarely, all the same width, each about as deep as it is wide. Camera is straight in front and raised about 30 degrees, looking slightly down so the fronts and the roofs are both clearly visible, long lens, almost no perspective. NO chimneys anywhere: the roofs have no chimney, antenna or pipe. IMPORTANT: every window pane is a flat, uniform, solid bright magenta (#FF00FF) panel for chroma keying, with real window frames and glazing bars around it; nothing else in the picture is pink, purple or magenta. Plain light grey seamless background, no ground, no lawn, no fence, no trees, no people, no cars, no text. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world material detail, slight natural weathering."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "face_count": 150000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb",
+    "geometry_detail": "micro"
+   }
+  }
+ },
+ "newyork": {
+  "to": "art/town/newyork.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "Three different New York row houses in winter, each only TWO storeys high and WIDE: the front of each house is clearly wider than it is tall (about 1.4 wide to 1 tall), four windows across, with flat roofs covered in a thick smooth layer of snow. Left: a dark brownstone with a high front stoop, heavy carved cornice, and a green Christmas wreath with a red bow on the door. Middle: a red brick townhouse with cream stone lintels, a black iron fire escape on the front, and snow on every ledge. Right: a cream limestone townhouse with a curved bay front, a decorated cornice and a string of evergreen garland over the door. Photorealistic architectural reference photograph for a 3D scan. The three houses are separate, freestanding, evenly spaced in one straight row with wide empty gaps between them (each gap at least a third of a house wide), all facing the camera squarely, all the same width, each about as deep as it is wide. Camera is straight in front and raised about 30 degrees, looking slightly down so the fronts and the roofs are both clearly visible, long lens, almost no perspective. NO chimneys anywhere: the roofs have no chimney, antenna or pipe. IMPORTANT: every window pane is a flat, uniform, solid bright magenta (#FF00FF) panel for chroma keying, with real window frames and glazing bars around it; nothing else in the picture is pink, purple or magenta. Plain light grey seamless background, no ground, no lawn, no fence, no trees, no people, no cars, no text. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world material detail, slight natural weathering."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "face_count": 150000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb",
+    "geometry_detail": "micro"
+   }
+  }
+ },
+ "trees": {
+  "to": "art/town/trees.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "Three separate trees standing in one straight row with wide empty gaps between them, none touching. Left: a tall date palm with a textured trunk and a full crown of thick, clearly separated arching green fronds. Middle: a dense conical spruce heavily covered in fresh snow, thick snowy boughs, with warm golden Christmas lights and small red baubles. Right: a broad, rounded Moreton Bay fig tree with a solid full canopy of glossy dark green leaves and a buttressed grey trunk. Photorealistic reference photograph for a 3D scan, camera straight in front and slightly raised, long lens, whole trees in frame with margin. Trunks end cleanly at the bottom, no pots, no ground, no grass. Plain light grey seamless background, soft, even, shadowless light, true colours, no people, no text."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "face_count": 150000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb",
+    "geometry_detail": "micro"
+   }
+  }
+ },
+ "elves": {
+  "to": "art/town/elves.glb",
+  "picture": {
+   "model": "gpt-image-2-text-to-image",
+   "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "prompt": "Three different small storybook elf workshops at the North Pole, one-and-a-half storeys, each a real, solidly built cottage. Left: a stacked round-log cabin with red painted shutters and carved bargeboards. Middle: a half-timbered cottage with cream plaster, dark oak beams and a river-stone base. Right: a board-and-batten cottage in deep green paint with a stone base and gingerbread trim. Every cottage has: a steep gabled roof with the gable end facing the camera, covered in a thick, soft, rounded layer of fresh snow overhanging the eaves with small icicles; a small stone chimney with snow on it, set towards the back; ONE closed arched wooden front door with iron hinges exactly in the centre of the front, with a flat doorstep; one window on each side of the door and one small round window high in the gable; a plain, blank, empty horizontal wooden sign board directly above the door, no writing; a string of coloured Christmas bulbs along the front roof edge; an evergreen garland; snow on every window sill.\nPhotorealistic architectural reference photograph for a 3D scan. The three cottages are separate, freestanding, evenly spaced in one straight row with wide empty gaps between them (each gap at least a third of a cottage wide), all facing the camera squarely, all the same size, each about as deep as it is wide. Camera straight in front and raised about 20 degrees, long lens, almost no perspective. IMPORTANT: every window pane is a flat, uniform, solid bright magenta (#FF00FF) panel for chroma keying, with real wooden window frames and glazing bars around it; nothing else in the picture is pink, purple or magenta. Plain light grey seamless background, no ground, no loose snow around them, no trees, no fence, no lanterns on posts, no people, no text. Soft, even, shadowless overcast light, true surface colours, crisp fine real-world material detail."
+   }
+  },
+  "model3d": {
+   "model": "bytedance/seed3d-3-0-image-to-3d",
+   "input": {
+    "geometry_quality": "high",
+    "face_count": 150000,
+    "texture": true,
+    "texture_resolution": "4k",
+    "file_format": "glb",
+    "geometry_detail": "micro"
+   }
+  }
+ }
+}

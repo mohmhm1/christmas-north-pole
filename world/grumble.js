@@ -1,0 +1,14 @@
+// A Grumble: a round, mossy, short-tempered snow creature with stubby horns, one snaggle tooth and somebody else's scarf.
+import { THREE, rnd, lerp, box, sph, cone, tor, taper, Batch, mat, C } from './kit.js';
+import { fur } from './real.js';
+export function buildGrumble(scarf = '#c9782c') {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); const hide = new Batch(), skin = new Batch(), shiny = new Batch(), glow = new Batch(), g1 = '#6f9a3c', g2 = '#587f2e', pale = '#b9cf86';
+  hide.add(sph(.5, 34, 26), g1, [0, .62, 0], [0, 0, 0], [1.02, 1.12, .92]).add(sph(.3, 24, 18), pale, [0, .5, .27], [0, 0, 0], [1.05, 1.15, .75]); for (const k of [-1, 1]) hide.add(sph(.19, 20, 14), g2, [k * .24, .13, .12], [0, 0, 0], [1, .72, 1.5]);
+  for (let i = 0; i < 5; i++) hide.add(cone(.06, .26, 8), g2, [(i - 2) * .07, 1.2 - Math.abs(i - 2) * .025, -.04], [-.35, 0, -(i - 2) * .32]);
+  hide.add(taper([[-.27, 1.02, .37], [-.12, .985, .465], [0, .945, .49], [.12, .985, .465], [.27, 1.02, .37]], [.035, .066, .07, .066, .035], { seg: 26, rad: 14 }), '#3f5f1f');
+  for (const k of [-1, 1]) { shiny.add(sph(.098, 24, 18), '#ffe04a', [k * .145, .885, .385]).add(sph(.036, 14, 10), '#1a1206', [k * .125, .88, .472], [0, 0, 0], [.6, 1, .5]); skin.add(taper([[k * .27, 1.02, -.02], [k * .38, 1.17, -.03], [k * .36, 1.31, 0]], [.062, .045, .008], { seg: 16, rad: 14 }), '#e4d6b4'); hide.add(cone(.075, .23, 14), g1, [k * .5, .9, 0], [0, 0, -k * 1.35]); }
+  skin.add(sph(.085, 20, 14), '#3f5f1f', [0, .775, .47], [0, 0, 0], [1.25, .8, .8]).add(taper([[-.23, .59, .4], [-.1, .66, .468], [.05, .668, .474], [.23, .575, .4]], [.012, .02, .02, .012], { seg: 24, rad: 10 }), '#2b1a14'); shiny.add(cone(.032, .1, 12), '#fff6df', [.1, .7, .485]).add(cone(.024, .07, 12), '#fff6df', [-.13, .68, .468]);
+  skin.add(tor(.4, .072, 14, 40), scarf, [0, .5, .03], [Math.PI / 2 + .12, 0, 0], [1.08, 1, 1]).add(box(.14, .36, .05, .02), scarf, [.25, .32, .45], [.1, .3, .12]); body.add(skin.mesh(mat.felt), shiny.mesh(mat.shiny), hide.mesh(mat.felt), fur(hide.geometry(), { len: .1, density: 62, layers: 14, vertexColors: true, color: '#fff', dark: .45, droop: .5 }));
+  const arms = [-1, 1].map(k => { const a = new THREE.Group(), h = new Batch(), n = new Batch(); a.position.set(k * .46, .78, .06); h.add(taper([[0, 0, 0], [k * .16, .14, .04], [k * .24, .36, .08]], [.12, .105, .115], { seg: 18, rad: 16 }), g1).add(sph(.13, 18, 14), g2, [k * .25, .43, .09]); for (let i = -1; i < 2; i++) n.add(cone(.028, .11, 10), '#e4d6b4', [k * .25 + i * .07, .57, .11], [0, 0, -i * .3]); a.add(h.mesh(mat.felt), fur(h.geometry(), { len: .075, density: 70, layers: 11, vertexColors: true, color: '#fff', dark: .45 }), n.mesh(mat.shiny)); body.add(a); return a; });
+  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.castShadow = true; }); return { root, body, arms };
+}

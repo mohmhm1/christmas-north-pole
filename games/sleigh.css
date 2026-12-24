@@ -1,0 +1,9 @@
+/* Sleigh Run: everything shared with the snowboard run lives in snowboard.css */
+#sack { margin: 8px 0 0; font: 700 clamp(19px, 2.4vw, 24px)/1.1 var(--display); } #sack.met { color: var(--gold); }
+#mist { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 55%, rgba(226, 236, 252, .82), #dfe9fb 75%); }
+#stops { display: flex; gap: 10px; margin: 0 0 14px; } .paused #stops { display: none; }
+#stops button { flex: 1; min-height: 64px; padding: 9px 8px; border: 2px solid #cdb68f; background: transparent; color: var(--ink); font: 700 20px/1.1 var(--display); cursor: pointer; } #stops small { display: block; margin-top: 4px; font: 500 16px/1.15 "Alegreya Sans", sans-serif; color: #5b3a24; }
+#stops button[aria-pressed="true"] { background: #1d5a43; border-color: #1d5a43; color: var(--cream); } #stops button[aria-pressed="true"] small { color: var(--cream); } #stops button:disabled { opacity: .62; cursor: default; } #stops button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+#drop { display: none; position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(26px, env(safe-area-inset-bottom)); width: 104px; height: 104px; border: 4px solid var(--cream); border-radius: 50%; background: var(--red); color: var(--cream); font: 800 25px/1 var(--display); touch-action: none; } #drop:active { background: #7d1420; } @media (pointer: coarse) { .run #drop { display: block; } }
+@media (max-width: 600px) { .row { gap: 8px; } .row .tag { padding: 15px 10px 15px 32px; font-size: 18px; white-space: nowrap; background-position: -4px 0; } #stops { gap: 7px; } #stops button { font-size: 18px; padding: 8px 4px; } #stops small { font-size: 15px; } }
+@media (max-height: 480px) { #stops button { min-height: 46px; padding: 5px; } #stops { margin-bottom: 6px; } }

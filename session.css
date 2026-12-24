@@ -1,0 +1,18 @@
+/* The email card. Shared by the walk and every game. */
+.np-card { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100vw - 28px)); height: max-content; border: 0; padding: 30px 30px 26px; color: #23180f; background: #fff1d6; clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); font: 500 18px/1.4 "Alegreya Sans", "Gill Sans", sans-serif; }
+.np-card::backdrop { background: rgba(8, 16, 42, .72); }
+.np-card h2 { font: 700 32px/1.05 "Sansita Swashed", Georgia, serif; margin: 0 0 8px; color: #b81f2d; } .np-card p { margin: 0 0 16px; }
+.np-card label { display: block; font-weight: 700; margin: 0 0 6px; } .np-card .np-use { font-size: 16px; margin: 10px 0 14px; }
+.np-card .np-news { display: flex; gap: 12px; align-items: center; min-height: 44px; margin: 0; font-weight: 500; cursor: pointer; } .np-card .np-news input { flex: none; width: 24px; height: 24px; margin: 0; padding: 0; accent-color: #b81f2d; }
+.np-card input { width: 100%; box-sizing: border-box; font: 500 21px "Alegreya Sans", sans-serif; padding: 12px 14px; border: 2px solid #8a6a48; border-radius: 0; background: #fffaf0; color: #23180f; } .np-card input:focus-visible { outline: 3px solid #b81f2d; outline-offset: 1px; }
+.np-card button { font: 700 20px/1 "Sansita Swashed", Georgia, serif; border: 0; margin-top: 14px; min-height: 50px; padding: 14px 26px; color: #fff1d6; background: #b81f2d; cursor: pointer; } .np-card button:disabled { opacity: .6; } .np-card button:focus-visible { outline: 3px solid #1d5a43; outline-offset: 2px; } .np-card .np-err { color: #9c1622; min-height: 1.4em; margin: 8px 0 0; }
+
+/* The loading screen: one spinner, the same on every page, so moving between them looks like a single wait. Transform-only, so it keeps turning while a scene is being built. */
+#load { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 24px; text-align: center; background: #0a1638; color: #fff1d6; font: 500 18px/1.4 "Alegreya Sans", "Gill Sans", sans-serif; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+#load.on { opacity: 1; visibility: visible; transition: opacity .3s; } .no3d #load { display: none; } #load p { margin: 0; } #load b { font: 700 28px/1.1 "Sansita Swashed", Georgia, serif; }
+#load[data-for="snowboard"] { background: #14264f; } #load[data-for="sleigh"] { background: #0e1a3c; } #load[data-for="jeopardy"] { background: #0a1732; } #load[data-for="shop"] { background: #160d08; }
+#load[data-for="pictionary"] { background: #fffaf0; color: #23180f; } #load[data-for="shop"] > * { animation: np-late .2s .35s both; }
+#load .slow { max-width: 30ch; } #load .slow a { color: inherit; text-underline-offset: 4px; }
+.np-spin { display: inline-block; width: 68px; height: 68px; box-sizing: border-box; border-radius: 50%; border: 7px solid rgba(255, 241, 214, .22); border-top-color: #ffcf5a; animation: np-turn .9s linear infinite; will-change: transform; } #load[data-for="pictionary"] .np-spin { border-color: rgba(184, 31, 45, .18); border-top-color: #b81f2d; }
+@keyframes np-turn { to { transform: rotate(1turn); } } @keyframes np-late { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .np-spin { animation-duration: 2.4s; } }

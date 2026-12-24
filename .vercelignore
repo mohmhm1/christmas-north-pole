@@ -1,0 +1,11 @@
+node_modules
+.env*
+scripts
+server.mjs
+README.md
+.claude
+art
+*.csv
+tests
+prompts
+docs

@@ -1,0 +1,42 @@
+/* Santa's house. Everything you can press is a paper gift tag: cream stock, clipped corners, a punched hole. */
+:root { --night: #0a1638; --ink: #23180f; --paper: #fff1d6; --paper2: #f3dcb0; --red: #b81f2d; --deep: #7d1420; --pine: #1d5a43; --gold: #e8b04a; --display: "Sansita Swashed", Georgia, serif; --body: "Alegreya Sans", "Gill Sans", sans-serif; }
+* { box-sizing: border-box; } html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night); color: var(--paper); font: 500 18px/1.45 var(--body); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity 1.4s; } .loading #view { opacity: 0; }
+
+.tag { position: relative; display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; text-decoration: none; color: var(--ink); font: 700 20px/1 var(--display); padding: 15px 24px 15px 40px; min-height: 50px; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 20px 50%, transparent 5px, var(--paper) 5.8px); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); transition: transform .18s, filter .18s; }
+.tag:hover { transform: rotate(-1.2deg) translateY(-2px); filter: brightness(1.06); } .tag:active { transform: translateY(1px); }
+.tag.red { color: var(--paper); background: radial-gradient(circle at 20px 50%, transparent 5px, var(--red) 5.8px); }
+.tag:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--gold); } :is(.ask, .plain, .round):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.plain { background: none; border: 0; color: var(--paper); font: 500 17px var(--body); text-decoration: underline; text-underline-offset: 4px; padding: 12px; cursor: pointer; }
+
+#title { position: fixed; left: clamp(22px, 6vw, 96px); top: clamp(28px, 11vh, 120px); max-width: min(620px, 86vw); transition: opacity .8s, transform .8s; }
+h1 { font: 800 clamp(50px, 8.2vw, 116px)/.9 var(--display); margin: 0 0 30px; letter-spacing: -.015em; text-shadow: 0 4px 40px rgba(6, 14, 40, .6); text-wrap: balance; } h1 span { display: block; font-weight: 500; font-size: .47em; line-height: 1.1; margin-top: .22em; letter-spacing: 0; color: var(--gold); }
+.loading-line { margin: 0; display: flex; align-items: center; gap: 14px; font-size: 21px; } .loading-line .np-spin { width: 34px; height: 34px; border-width: 4px; } body:not(.loading) .loading-line, .loading #go { display: none; } #go { font-size: 24px; padding: 19px 32px 19px 46px; }
+body:not(.title):not(.loading) #title { opacity: 0; transform: translateY(-18px); pointer-events: none; visibility: hidden; transition: opacity .8s, transform .8s, visibility 0s .8s; }
+#skip { position: fixed; right: 18px; bottom: max(14px, env(safe-area-inset-bottom)); } body:not(.film) #skip { display: none; }
+
+#nav { position: fixed; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 12px; padding: 0 12px; pointer-events: none; } #nav .tag { pointer-events: auto; }
+body:not(.walk) #nav, .talking #nav { display: none; } #nav .tag { display: none; } .walk:not(.indoors) #nav :is(#n-in, #n-shops, #n-snow, #n-sleigh), .walk.atdoor:not(.indoors) #nav #n-door, .walk.indoors:not(.inshop) #nav :is(#n-pict, #n-santa, #n-jeo, #n-out), .walk.inshop #nav :is(#s-elves, #s-toy, #s-out) { display: inline-flex; } #nav { flex-wrap: wrap; }
+#hint { position: fixed; left: 50%; bottom: calc(max(22px, env(safe-area-inset-bottom)) + 66px); transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 40px); text-align: center; padding: 8px 16px; background: rgba(10, 22, 56, .74); opacity: 0; transition: opacity .5s; pointer-events: none; text-wrap: balance; } #hint.on { opacity: 1; } .talking #hint { display: none; }
+.round { position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(10, 22, 56, .62); color: var(--paper); cursor: pointer; padding: 11px; }
+.round svg { width: 24px; height: 24px; display: block; fill: currentColor; } .round .wave, .round .mute { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } [aria-pressed="true"] .mute, [aria-pressed="false"] .wave { display: none; }
+
+#talk, #chat { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100vw - 24px)); padding: 22px 26px 18px; color: var(--ink); background: var(--paper); clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); animation: rise .35s cubic-bezier(.2, .9, .3, 1.1); }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 24px); } }
+#chat p { margin: 0 0 14px; font-size: 21px; } #chat .row { gap: 8px 20px; } #chat .tag.red { background: radial-gradient(circle at 20px 50%, var(--paper) 5px, var(--red) 5.8px); } #talk #t-snow { background: radial-gradient(circle at 20px 50%, var(--paper) 5px, #1f3f78 5.8px); } #talk #t-sleigh { background: radial-gradient(circle at 20px 50%, var(--paper) 5px, #1d5a43 5.8px); }
+#talk h2, #chat h2 { font: 700 24px/1 var(--display); color: var(--red); margin: 0 0 8px; } #line { margin: 0 0 16px; font-size: 20px; line-height: 1.4; cursor: pointer; } #line i { visibility: hidden; font-style: normal; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } #talk .tag { color: var(--paper); background: radial-gradient(circle at 20px 50%, var(--paper) 5px, var(--red) 5.8px); } #talk #t-jeo { background: radial-gradient(circle at 20px 50%, var(--paper) 5px, var(--pine) 5.8px); }
+.row.small { margin-top: 8px; gap: 0 18px; } #asks { display: contents; } .ask { background: none; border: 0; padding: 9px 0; font: 500 17px var(--body); color: #5b3a24; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .ask:hover { color: var(--red); }
+
+#who { margin: 18px 0 0; font-size: 19px; } #who button { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 6px; } .loading #who { display: none; }
+#flat { display: none; } .no3d #flat { display: block; position: fixed; inset: 0; padding: 12vh 8vw; background: linear-gradient(#0a1638, #24477f); } .no3d :is(#title, #nav, #sound, #skip, #hint) { display: none; }
+
+@media (max-width: 640px) {
+  .tag { font-size: 17px; padding: 14px 14px 14px 32px; background: radial-gradient(circle at 17px 50%, transparent 4px, var(--paper) 4.8px); } .tag.red { background: radial-gradient(circle at 17px 50%, transparent 4px, var(--red) 4.8px); }
+  #nav { gap: 7px; padding: 0 8px; } #nav .tag { padding: 14px 11px 14px 28px; font-size: 16px; } #nav #n-in { font-size: 20px; padding: 16px 26px 16px 38px; }
+  #talk, #chat { padding: 18px 18px 12px; } #talk .tag { padding-right: 10px; } #line { font-size: 18px; margin-bottom: 12px; } #talk .tag { flex: 1; background: radial-gradient(circle at 17px 50%, var(--paper) 4px, var(--red) 4.8px); } #talk #t-jeo { background: radial-gradient(circle at 17px 50%, var(--paper) 4px, var(--pine) 4.8px); }
+}
+@media (max-height: 480px) { h1 { font-size: 46px; margin-bottom: 16px; } #title { top: 18px; } #line { font-size: 17px; line-height: 1.3; margin-bottom: 10px; } #talk { padding: 14px 20px 8px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
