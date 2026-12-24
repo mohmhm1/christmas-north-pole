@@ -15,13 +15,6 @@ const STATIONS = { ...GAMES, snowboard: SLOPE, sleigh: SLEIGH };
 const NP = window.NP, $ = s => document.querySelector(s), params = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
 const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 
-/* ---------- when does he leave? Midnight on Kiritimati, where Christmas starts: 10:00 UTC on December 24 ---------- */
-function takeoff(now = Date.now()) {
-  const y = new Date(now).getUTCFullYear(), go = Date.UTC(y, 11, 24, 10), home = Date.UTC(y, 11, 25, 12), left = (now > home ? Date.UTC(y + 1, 11, 24, 10) : go) - now;
-  if (left <= 0) return { flying: true, board: 'On the way!', say: '' };
-  const m = Math.ceil(left / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60, pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  return { after: now > home, board: d ? `Takeoff in ${d}d ${h}h` : `Takeoff in ${h}h ${mm}m`, say: d ? `${pl(d, 'day')}${h ? ` and ${pl(h, 'hour')}` : ''}` : h ? `${pl(h, 'hour')}${mm ? ` and ${pl(mm, 'minute')}` : ''}` : pl(mm, 'minute') };
-}
 
 /* ---------- renderer ---------- */
 let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.body.className = 'no3d'; throw e; }
@@ -31,7 +24,7 @@ await Promise.race([Promise.all(['500', '700', '800'].map(w => document.fonts.lo
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x24375f, 26, 150);
 const cam = new THREE.PerspectiveCamera(60, 1, .08, 420); cam.rotation.order = 'YXZ';
 const sky = buildSky(), snow = buildSnowfall(touch ? 1800 : 3200); scene.add(sky, snow);
-const skyN = scene.children.length, out = buildOutside(scene), outdoors = scene.children.slice(skyN).filter(o => o !== out.halos), house = buildHouse(scene, takeoff), santa = buildSanta(scene);
+const skyN = scene.children.length, out = buildOutside(scene), outdoors = scene.children.slice(skyN).filter(o => o !== out.halos), house = buildHouse(scene), santa = buildSanta(scene);
 const hemi = new THREE.HemisphereLight(0x7f98c8, 0x2c3a58, 1.25); scene.add(hemi);
 const moon = new THREE.DirectionalLight(0xc9d8f2, 1.35); moon.position.set(-20, 27, 26); moon.target.position.set(0, 0, 2); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 5, far: 90 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .05; moon.shadow.autoUpdate = false; moon.shadow.needsUpdate = true; house.lamp.shadow.autoUpdate = false; house.lamp.shadow.needsUpdate = true; scene.add(moon, moon.target);
 const HO = [new THREE.Color(0x7f98c8), new THREE.Color(0x2c3a58)], HI = [new THREE.Color(0xffe9d2), new THREE.Color(0x5f4a3a)];
@@ -109,7 +102,7 @@ const ASK = [['route', 'Where do you fly first?'], ['sack', 'What’s in the sac
 function talk(key = 'hello') {
   if (key === 'hello') { santa.greet(); greeted = true; asked = new Set(); } else asked.add(key); document.body.classList.add('talking'); $('#talk').hidden = false;
   if (key === 'hello' && again && !met) key = 'back'; met = true; const text = LINES[key].text, el = $('#line'); $('#say').textContent = `Santa: ${text}`; clearInterval(typing); let i = 0; el.innerHTML = '<span></span><i></i>'; const [a, b] = el.children, put = () => { a.textContent = text.slice(0, i); b.textContent = text.slice(i); };
-  const id = ++said, secs = audio.say(`/voice/${key}.mp3`, () => { if (id === said) santa.talking = 0; }); const end = () => { clearInterval(typing); typing = 0; i = text.length; put(); if (!secs) santa.talking = 0; }; el.onclick = end; santa.talking = 1; if (calm) end(); else { put(); typing = setInterval(() => { i += 1; put();  if (i >= text.length) end(); }, secs ? Math.min(62, secs * 930 / text.length) : 30); }
+  const id = ++said, secs = audio.say(`/voice/${key}.mp3?v=2`, () => { if (id === said) santa.talking = 0; }); const end = () => { clearInterval(typing); typing = 0; i = text.length; put(); if (!secs) santa.talking = 0; }; el.onclick = end; santa.talking = 1; if (calm) end(); else { put(); typing = setInterval(() => { i += 1; put();  if (i >= text.length) end(); }, secs ? Math.min(62, secs * 930 / text.length) : 30); }
   const box = $('#asks'); box.innerHTML = ''; for (const [k, q] of ASK) if (!asked.has(k)) { const b = document.createElement('button'); b.className = 'ask'; b.textContent = q; b.onclick = () => talk(k); box.appendChild(b); }
 }
 function shut(byHand) { if (byHand === true) dismissed = true; clearInterval(typing); said++; audio.hush(); santa.talking = 0; $('#talk').hidden = true; document.body.classList.remove('talking'); }
@@ -155,4 +148,4 @@ if (again && STATIONS[params.get('from')]) { comeBack(STATIONS[params.get('from'
 await Promise.race([out.ready, new Promise(r => setTimeout(r, 12000))]); shop = buildWorkshop(mat.shiny.envMap); frame(0); if (mode === 'title') document.body.className = 'title'; NP.loaded(); santa.ready.catch(() => {}).then(() => NP.ready).then(() => setTimeout(ahead, 1500, () => !!launching));
 // slow machines get fewer pixels, not fewer frames
 let prev = performance.now(), slow = 0, seen = 0; const loop = now => { const raw = (now - prev) / 1000; prev = now; if (!document.hidden && raw < .5) { seen++; if (raw > .028) slow++; if (seen === 90) { if (slow > 55 && ratio > .8) { ratio = Math.max(.75, ratio * .8); renderer.setPixelRatio(ratio); resize(); } slow = seen = 0; } } frame(Math.min(raw, .05)); requestAnimationFrame(loop); }; if (!params.has('still')) requestAnimationFrame(loop);
-window.__np = { shop, enterShop, leaveShop, chat, playToy, out, santa, scene, me, frame, begin, land, enterAt, goTo, toStation, toSanta, talk, cam, renderer, get mode() { return mode; }, get inside() { return inside; }, get inShop() { return inShop; }, get ratio() { return ratio; }, setFilm(u) { mode = 'film'; film = u; }, takeoff };
+window.__np = { shop, enterShop, leaveShop, chat, playToy, out, santa, scene, me, frame, begin, land, enterAt, goTo, toStation, toSanta, talk, cam, renderer, get mode() { return mode; }, get inside() { return inside; }, get inShop() { return inShop; }, get ratio() { return ratio; }, setFilm(u) { mode = 'film'; film = u; } };

@@ -60,8 +60,7 @@ npm test
 
 ## Limits
 
-- Tested in Chrome on a Mac, at desktop and phone size. Not yet confirmed on a real phone.
-- The countdown runs to 10:00 UTC on 24 December, when Christmas starts on Kiritimati. After it, the board reads "On the way!" but Santa stays in the room.
+- Tested in Chrome on a Mac and on phones. Other computers and browsers are untested.
 - Pages use Google Fonts, so they need the internet to look right.
 
 ## Licence and third-party work

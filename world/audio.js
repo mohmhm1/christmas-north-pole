@@ -6,7 +6,7 @@ const SN = 'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5
 const tune = (s, beat) => { const p = s.split(' '), o = []; for (let i = 0; i < p.length; i += 2) o.push([N[p[i]], +p[i + 1] * beat]); return o; };
 const TUNES = [tune(JB, .36), tune(SN, .5)];
 
-const SECS = { hello: 31.7, back: 6.96, route: 18.5, sack: 10.1, list: 12.1 }, wave = new Uint8Array(512); let voice = null, ear = null;
+const SECS = { hello: 28.4, back: 6.96, route: 18.5, sack: 10.1, list: 12.1 }, wave = new Uint8Array(512); let voice = null, ear = null;
 let c, out, wind, hearth, music, noiseBuf, on = false, inside = 0, next = 0, ti = 0, ni = 0;
 function noise(loop) { const s = c.createBufferSource(); s.buffer = noiseBuf; s.loop = loop; return s; }
 function init() {

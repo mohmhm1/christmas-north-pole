@@ -48,7 +48,7 @@ function winkingBoard() {
   } };
 }
 
-export function buildHouse(scene, takeoff) {
+export function buildHouse(scene) {
   const felt = new Batch(), wood = new Batch(), snow = new Batch(), shiny = new Batch(), glow = new Batch(), stone = new Batch(), green = new Boughs(), hal = [], halIn = [], up = new THREE.Vector3(0, 1, 0);
 
   /* ---------- log walls ---------- */
@@ -147,10 +147,10 @@ export function buildHouse(scene, takeoff) {
   { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 + Math.PI / 2, r = i % 2 ? .1 : .25; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } glow.add(new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }), '#ffd55e', [tx, 3.82, tz], [0, .4, 0]); halIn.push([tx, 3.82, tz + .1, 2, '#c98a2c']); }
   for (const [x, z, w, h, d, r, a, b] of [[-3.5, -8.5, .6, .4, .5, .3, C.red, C.cream], [-3.95, -7.75, .45, .55, .45, -.4, '#2f5f9e', C.gold], [-5.4, -7.6, .55, .35, .55, .2, C.cream, C.red], [-5.6, -8.4, .4, .7, .4, 0, C.pine, C.gold], [-2.75, -9.2, .45, .6, .4, .1, '#e0923a', C.cream]]) gift(felt, shiny, x, 0, z, w, h, d, r, a, b);
 
-  // the flight plan, with a live clock, over a desk with a globe and cookies
-  const fp = document.createElement('canvas'); fp.width = 640; fp.height = 560; const fg = fp.getContext('2d'), ft = tex(fp); let fpLast = '';
-  const plan = () => { const s = takeoff().board; if (s === fpLast) return; fpLast = s; fg.fillStyle = '#1f3a33'; fg.fillRect(0, 0, 640, 560); for (let i = 0; i < 30; i++) { fg.fillStyle = 'rgba(255,255,255,.022)'; fg.fillRect((i * 137) % 640, (i * 211) % 560, 170, 34); } fg.textBaseline = 'middle'; fg.textAlign = 'center'; fg.fillStyle = '#ffdf8e'; fg.font = `700 62px ${DISPLAY}`; fg.fillText('Flight plan', 320, 58); fg.textAlign = 'left'; fg.fillStyle = '#f3f1e6'; fg.font = `500 40px ${DISPLAY}`; ['Kiritimati', 'Auckland', 'Sydney', 'Tokyo', 'Cairo', 'London', 'New York', 'Honolulu'].forEach((c, i) => { const x = i < 4 ? 50 : 350, y = 140 + (i % 4) * 66; fg.fillText(`${i + 1}. ${c}`, x, y); }); fg.strokeStyle = 'rgba(243,241,230,.6)'; fg.lineWidth = 3; fg.setLineDash([10, 9]); fg.beginPath(); fg.moveTo(46, 408); fg.lineTo(594, 408); fg.stroke(); fg.setLineDash([]); fg.textAlign = 'center'; fg.fillStyle = '#ff9d8f'; fg.font = `700 48px ${DISPLAY}`; fg.fillText(s, 320, 472, 590); ft.needsUpdate = true; };
-  plan(); const board = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.925), new THREE.MeshStandardMaterial({ map: ft, emissiveMap: ft, emissive: 0xffffff, emissiveIntensity: .25, roughness: .95 })); board.position.set(3.55, 2.46, -D + .32); scene.add(board); wood.add(box(2.42, 2.14, .1, .03), C.oak, [3.55, 2.46, -D + .25]);
+  // the flight plan, over a desk with a globe and cookies
+  const fp = document.createElement('canvas'); fp.width = 640; fp.height = 560; const fg = fp.getContext('2d'), ft = tex(fp);
+  { fg.fillStyle = '#1f3a33'; fg.fillRect(0, 0, 640, 560); for (let i = 0; i < 30; i++) { fg.fillStyle = 'rgba(255,255,255,.022)'; fg.fillRect((i * 137) % 640, (i * 211) % 560, 170, 34); } fg.textBaseline = 'middle'; fg.textAlign = 'center'; fg.fillStyle = '#ffdf8e'; fg.font = `700 62px ${DISPLAY}`; fg.fillText('Flight plan', 320, 58); fg.textAlign = 'left'; fg.fillStyle = '#f3f1e6'; fg.font = `500 40px ${DISPLAY}`; ['Kiritimati', 'Auckland', 'Sydney', 'Tokyo', 'Cairo', 'London', 'New York', 'Honolulu'].forEach((c, i) => { const x = i < 4 ? 50 : 350, y = 140 + (i % 4) * 66; fg.fillText(`${i + 1}. ${c}`, x, y); }); fg.strokeStyle = 'rgba(243,241,230,.6)'; fg.lineWidth = 3; fg.setLineDash([10, 9]); fg.beginPath(); fg.moveTo(46, 408); fg.lineTo(594, 408); fg.stroke(); fg.setLineDash([]); fg.textAlign = 'center'; fg.fillStyle = '#ff9d8f'; fg.font = `700 48px ${DISPLAY}`; fg.fillText('Packing the sleigh', 320, 472, 590); }
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.925), new THREE.MeshStandardMaterial({ map: ft, emissiveMap: ft, emissive: 0xffffff, emissiveIntensity: .25, roughness: .95 })); board.position.set(3.55, 2.46, -D + .32); scene.add(board); wood.add(box(2.42, 2.14, .1, .03), C.oak, [3.55, 2.46, -D + .25]);
   wood.add(box(2.5, .1, .8, .03), C.oak, [3.35, .92, -9.65]); for (const x of [2.2, 4.5]) for (const z of [-9.95, -9.35]) wood.add(box(.1, .9, .1, .02), C.bark, [x, .45, z]);
   shiny.add(cyl(.2, .2, .025, 20), C.cream, [3.95, .985, -9.5]); for (const [a, b, h] of [[0, 0, 0], [.08, .05, .035], [-.08, .04, .03]]) felt.add(cyl(.085, .085, .03, 14), '#b9783a', [3.95 + a, 1.015 + h, -9.5 + b]); shiny.add(cyl(.065, .055, .2, 14), '#fbfaf5', [4.3, 1.07, -9.5]);
   const globe = new THREE.Group(); { const c = canvas(1024, 512, (g) => { g.fillStyle = '#2f6fa8'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#6da05a'; const land = p => { g.beginPath(); p.forEach(([lon, lat], i) => g[i ? 'lineTo' : 'moveTo']((lon + 180) / 360 * 1024, (90 - lat) / 180 * 512)); g.closePath(); g.fill(); };
@@ -204,7 +204,7 @@ export function buildHouse(scene, takeoff) {
 
   return { door, solids, proxies, stations: STATIONS, lamp, halosOut: H1, halosIn: H2,
     tick(t, dt, inside) {
-      flame.uniforms.t.value = t; fire.intensity = 11 + Math.sin(t * 11) * 1.6 + Math.sin(t * 17.3) * 1.3 + Math.sin(t * 5.1) * 1.2; globe.rotation.y += dt * .35; plan();
+      flame.uniforms.t.value = t; fire.intensity = 11 + Math.sin(t * 11) * 1.6 + Math.sin(t * 17.3) * 1.3 + Math.sin(t * 5.1) * 1.2; globe.rotation.y += dt * .35;
       if (inside > .02) { sk.tick(t); wb.tick(t); }
       for (const m of smoke) { const p = (m.userData.p + t * .05) % 1; m.position.set(p * p * 2.6 + Math.sin(p * 9 + m.userData.p * 20) * .22, 9.6 + p * 6, -D + .5); const s = .7 + p * 3; m.scale.set(s, s, 1); m.material.opacity = Math.sin(p * Math.PI) * .32 * (1 - inside); }
     } };
